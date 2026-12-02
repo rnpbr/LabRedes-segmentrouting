@@ -34,9 +34,12 @@ Para a sequência de leitura e os labs disponíveis, consulte o
 | Cenário | Status | Onde |
 |---|---|---|
 | Explicit policy com segment list estática | Concluído | [explicit-policy](../labs/cisco/sr-mpls/sr-te/explicit-policy/) |
-| ODN (On-Demand Nexthop) | Planejado | - |
-| Automated Steering por Color BGP | Planejado | [Conceitos de SR-TE](./concepts/sr-mpls/sr-te.md) |
-| Dynamic path via SR-PCE / BGP-LS | Planejado | Requer controlador externo |
+| ODN (On-Demand Nexthop) com cálculo no headend | Planejado | - |
+| Automated Steering por Color BGP | Concluído | [pce-dynamic-path](../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/) e [bgp-lu](../labs/cisco/sr-mpls/inter-as/bgp-lu/) |
+| Dynamic path via PCE / BGP-LS, métrica de atraso | Concluído | [pce-dynamic-path](../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/), com SR-PCE em XRd |
+| Reotimização acionada por mudança de topologia ou de atraso | Concluído | [pce-dynamic-path](../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/) |
+| Dynamic path com restrições (afinidade, disjunção, limite de atraso) | Planejado | O SR-PCE de [pce-dynamic-path](../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/) já aceita essas restrições |
+| ODN com cálculo delegado ao PCE (`dynamic pcep`) | Concluído | [pce-dynamic-path](../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/) |
 | Policy stitching / Binding-SID recursivo | Planejado | - |
 | Weighted ECMP entre candidate paths | Planejado | - |
 
@@ -63,8 +66,8 @@ Para a sequência de leitura e os labs disponíveis, consulte o
 | Transporte inter-AS inspirado na Option C, sem a camada VPN | Concluído | [bgp-lu](../labs/cisco/sr-mpls/inter-as/bgp-lu/) |
 | L3VPN inter-AS Option C completa | Planejado | O lab atual implementa apenas o substrato de transporte |
 | BGP-EPE com PeerNode SID em SR Policy | Concluído | [bgp-lu](../labs/cisco/sr-mpls/inter-as/bgp-lu/) |
-| BGP-EPE centralizado com controlador e BGP-LS | Planejado | Requer controlador externo |
-| SR-PCE com visão de topologia interdomínio | Planejado | - |
+| BGP-EPE centralizado com controlador e BGP-LS | Planejado | Controlador base em [pce-dynamic-path](../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/) |
+| PCE com visão de topologia interdomínio | Planejado | Controlador base em [pce-dynamic-path](../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/) |
 
 Quando integrado, o lab de multi-domínio deverá entrar em
 `labs/cisco/sr-mpls/multidominio-ospf/`, reunindo o `lab.clab.yml`, as
