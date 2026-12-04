@@ -1,0 +1,98 @@
+# SR-TE PCE Dynamic Path
+#
+# Deploy:
+#   sudo clab deploy -t lab.clab.yml
+#
+# Mesma topologia de cinco PoPs do lab explicit-policy, agora com um
+# controlador: o no `pce` e um sexto XRd no papel de SR-PCE. pop-sp exporta a
+# topologia OSPF por BGP-LS; pop-ce e pop-rj sao PCCs e recebem do controlador
+# as SR Policies, ou pedem a ele o caminho (ODN), em vez de calcula-lo.
+#
+# Cada no XRd le seu arquivo de configuracao em configs/<no>.cfg, ao lado
+# deste arquivo. O containerlab entrega o .cfg ao XRd como first-boot.cfg.
+#
+# Repositorio: https://github.com/rnpbr/LabRedes-segmentrouting.git
+#
+# enforce-startup-config faz todo deploy reaplicar o .cfg, em vez de reusar a
+# config gravada por uma execucao anterior.
+#
+# O deploy precisa de acesso a internet para os clientes Alpine instalarem
+# ping/traceroute, como no lab bgp-lu.
+
+name: sr-te-pce-dynamic-path
+
+mgmt:
+  network: sr-te-pce-mgmt
+  ipv4-subnet: 172.20.27.0/24
+
+topology:
+  defaults:
+    kind: cisco_xrd
+
+  kinds:
+    cisco_xrd:
+      image: ios-xr/xrd-control-plane:7.10.2
+      enforce-startup-config: true
+    linux:
+      image: alpine:3.20
+
+  nodes:
+    # --- Backbone: os mesmos cinco PoPs do lab explicit-policy --------------
+    pop-ce:
+      mgmt-ipv4: 172.20.27.11
+      startup-config: configs/pop-ce.cfg
+    pop-sp:
+      mgmt-ipv4: 172.20.27.12
+      startup-config: configs/pop-sp.cfg
+    pop-ba:
+      mgmt-ipv4: 172.20.27.13
+      startup-config: configs/pop-ba.cfg
+    pop-mg:
+      mgmt-ipv4: 172.20.27.14
+      startup-config: configs/pop-mg.cfg
+    pop-rj:
+      mgmt-ipv4: 172.20.27.15
+      startup-config: configs/pop-rj.cfg
+
+    # --- Controlador: um XRd no papel de SR-PCE ------------------------------
+    # Mesma imagem dos roteadores. Aprende a topologia por BGP-LS (de pop-sp)
+    # e fala PCEP com pop-ce e pop-rj.
+    pce:
+      mgmt-ipv4: 172.20.27.21
+      startup-config: configs/pce.cfg
+
+    # --- Clientes: as duas universidades do exemplo condutor ---------------
+    univ-ce:
+      kind: linux
+      mgmt-ipv4: 172.20.27.31
+      exec:
+        - apk add --no-cache iproute2 iputils traceroute
+        - ip address replace 198.51.100.10/24 dev eth1
+        - ip route replace default via 198.51.100.1
+
+    univ-rj:
+      kind: linux
+      mgmt-ipv4: 172.20.27.32
+      exec:
+        - apk add --no-cache iproute2 iputils traceroute
+        - ip address replace 203.0.113.10/24 dev eth1
+        - ip route replace default via 203.0.113.1
+
+  links:
+    # CE-SP: custo 10, atraso 30 ms
+    - endpoints: ["pop-ce:Gi0-0-0-0", "pop-sp:Gi0-0-0-0"]
+    # CE-BA: custo 20, atraso 8 ms
+    - endpoints: ["pop-ce:Gi0-0-0-1", "pop-ba:Gi0-0-0-0"]
+    # SP-RJ: custo 10, atraso 10 ms
+    - endpoints: ["pop-sp:Gi0-0-0-1", "pop-rj:Gi0-0-0-0"]
+    # BA-MG: custo 8, atraso 8 ms
+    - endpoints: ["pop-ba:Gi0-0-0-1", "pop-mg:Gi0-0-0-0"]
+    # MG-RJ: custo 10, atraso 10 ms
+    - endpoints: ["pop-mg:Gi0-0-0-1", "pop-rj:Gi0-0-0-1"]
+
+    # SP-PCE: o controlador fica em banda, atras do hub; 192.0.2.10/31
+    - endpoints: ["pop-sp:Gi0-0-0-2", "pce:Gi0-0-0-0"]
+
+    # Acesso das universidades
+    - endpoints: ["univ-ce:eth1", "pop-ce:Gi0-0-0-2"]
+    - endpoints: ["pop-rj:Gi0-0-0-2", "univ-rj:eth1"]

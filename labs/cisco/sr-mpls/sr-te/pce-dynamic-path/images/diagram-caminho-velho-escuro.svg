@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="titulo descricao" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<title id="titulo">Lista explícita depois do corte BA-MG</title>
+<desc id="descricao">Três momentos do circuito CE para RJ. Antes do corte, a lista explícita 16300 16350 16400 segue CE, BA, MG, RJ em 26 ms. Depois do corte do enlace BA-MG, a mesma lista continua entregando pacotes, mas BA devolve o tráfego a CE, que segue por SP e RJ até MG e volta a RJ: 76 ms. Com caminho dinâmico, o SR-PCE recalcula sozinho e envia a lista 16400, que segue CE, SP, RJ em 40 ms.</desc>
+<defs><marker id="seta-ink2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9db4be"/></marker><marker id="seta-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#42cf9a"/></marker><marker id="seta-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff7592"/></marker><marker id="seta-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ac95f8"/></marker><marker id="seta-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#75b8e8"/></marker><marker id="seta-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f0b352"/></marker></defs>
+<rect width="1600" height="640" rx="18" fill="#0b1820" stroke="#1d3542"/>
+<text x="48.0" y="44.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#6d8896" font-weight="700" letter-spacing="1.7">FIGURA 3 · CIRCUITO CE → RJ</text>
+<text x="48.0" y="76.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="24" fill="#e8f2f6" font-weight="700" letter-spacing="-0.4">A lista explícita não cai: ela piora</text>
+<text x="1552.0" y="76.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#9db4be" text-anchor="end">Node-SIDs são segmentos soltos: cada um segue o IGP do momento</text>
+<rect x="48.0" y="112.0" width="480.0" height="470.0" rx="18" fill="#10222c" stroke="#254554" stroke-width="1.3"/>
+<text x="70.0" y="146.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e8f2f6" font-weight="700">1 · antes do corte</text>
+<text x="70.0" y="168.0" font-family="'JetBrains Mono','DejaVu Sans Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#42cf9a" font-weight="700">{16300 16350 16400}</text>
+<rect x="442.1" y="140.0" width="55.7" height="24.0" rx="12.0" fill="#14262f" stroke="#42cf9a" stroke-width="1.4"/>
+<text x="470.0" y="156.7" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#42cf9a" font-weight="700" text-anchor="middle">26 ms</text>
+<line x1="288.0" y1="242.0" x2="148.0" y2="362.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="148.0" y1="362.0" x2="288.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="288.0" y1="242.0" x2="428.0" y2="362.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="428.0" y1="362.0" x2="428.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="428.0" y1="482.0" x2="288.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="310.8" y1="261.5" x2="402.2" y2="339.9" stroke="#42cf9a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-green)"/>
+<text x="346.1" y="316.8" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#42cf9a" font-weight="700" text-anchor="middle">1</text>
+<line x1="428.0" y1="392.0" x2="428.0" y2="448.0" stroke="#42cf9a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-green)"/>
+<text x="412.0" y="424.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#42cf9a" font-weight="700" text-anchor="middle">2</text>
+<line x1="398.0" y1="482.0" x2="322.0" y2="482.0" stroke="#42cf9a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-green)"/>
+<text x="360.0" y="470.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#42cf9a" font-weight="700" text-anchor="middle">3</text>
+<circle cx="288" cy="242" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="288.0" y="247.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">CE</text>
+<circle cx="148" cy="362" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="148.0" y="367.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">SP</text>
+<circle cx="428" cy="362" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="428.0" y="367.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">BA</text>
+<circle cx="288" cy="482" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="288.0" y="487.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">RJ</text>
+<circle cx="428" cy="482" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="428.0" y="487.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">MG</text>
+<rect x="556.0" y="112.0" width="480.0" height="470.0" rx="18" fill="#10222c" stroke="#254554" stroke-width="1.3"/>
+<text x="578.0" y="146.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e8f2f6" font-weight="700">2 · corte BA–MG, lista explícita</text>
+<text x="578.0" y="168.0" font-family="'JetBrains Mono','DejaVu Sans Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#ff7592" font-weight="700">{16300 16350 16400}</text>
+<rect x="950.1" y="140.0" width="55.7" height="24.0" rx="12.0" fill="#14262f" stroke="#ff7592" stroke-width="1.4"/>
+<text x="978.0" y="156.7" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#ff7592" font-weight="700" text-anchor="middle">76 ms</text>
+<line x1="796.0" y1="242.0" x2="656.0" y2="362.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="656.0" y1="362.0" x2="796.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="796.0" y1="242.0" x2="936.0" y2="362.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="936.0" y1="362.0" x2="936.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 6"/>
+<line x1="925.0" y1="411.0" x2="947.0" y2="433.0" stroke="#ff7592" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="925.0" y1="433.0" x2="947.0" y2="411.0" stroke="#ff7592" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="936.0" y1="482.0" x2="796.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="810.3" y1="271.4" x2="901.7" y2="349.7" stroke="#ff7592" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-red)"/>
+<text x="845.6" y="326.7" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#ff7592" font-weight="700" text-anchor="middle">1</text>
+<line x1="904.8" y1="352.3" x2="813.4" y2="274.0" stroke="#ff7592" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-red)"/>
+<text x="869.5" y="305.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#ff7592" font-weight="700" text-anchor="middle">2</text>
+<line x1="773.2" y1="261.5" x2="681.8" y2="339.9" stroke="#ff7592" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-red)"/>
+<text x="717.1" y="292.6" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#ff7592" font-weight="700" text-anchor="middle">3</text>
+<line x1="678.8" y1="381.5" x2="770.2" y2="459.9" stroke="#ff7592" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-red)"/>
+<text x="714.1" y="436.8" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#ff7592" font-weight="700" text-anchor="middle">4</text>
+<line x1="826.0" y1="495.0" x2="902.0" y2="495.0" stroke="#ff7592" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-red)"/>
+<text x="864.0" y="515.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#ff7592" font-weight="700" text-anchor="middle">5</text>
+<line x1="906.0" y1="495.0" x2="830.0" y2="495.0" stroke="#ff7592" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-red)"/>
+<text x="868.0" y="483.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#ff7592" font-weight="700" text-anchor="middle">6</text>
+<circle cx="796" cy="242" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="796.0" y="247.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">CE</text>
+<circle cx="656" cy="362" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="656.0" y="367.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">SP</text>
+<circle cx="936" cy="362" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="936.0" y="367.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">BA</text>
+<circle cx="796" cy="482" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="796.0" y="487.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">RJ</text>
+<circle cx="936" cy="482" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="936.0" y="487.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">MG</text>
+<rect x="1064.0" y="112.0" width="480.0" height="470.0" rx="18" fill="#10222c" stroke="#254554" stroke-width="1.3"/>
+<text x="1086.0" y="146.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#e8f2f6" font-weight="700">3 · corte, caminho dinâmico</text>
+<text x="1086.0" y="168.0" font-family="'JetBrains Mono','DejaVu Sans Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#f0b352" font-weight="700">{16400}</text>
+<rect x="1458.2" y="140.0" width="55.7" height="24.0" rx="12.0" fill="#14262f" stroke="#f0b352" stroke-width="1.4"/>
+<text x="1486.0" y="156.7" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#f0b352" font-weight="700" text-anchor="middle">40 ms</text>
+<line x1="1304.0" y1="242.0" x2="1164.0" y2="362.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="1164.0" y1="362.0" x2="1304.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="1304.0" y1="242.0" x2="1444.0" y2="362.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="1444.0" y1="362.0" x2="1444.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 6"/>
+<line x1="1433.0" y1="411.0" x2="1455.0" y2="433.0" stroke="#ff7592" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1433.0" y1="433.0" x2="1455.0" y2="411.0" stroke="#ff7592" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1444.0" y1="482.0" x2="1304.0" y2="482.0" stroke="#2c4857" stroke-width="4" stroke-linecap="round"/>
+<line x1="1281.2" y1="261.5" x2="1189.8" y2="339.9" stroke="#f0b352" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-amber)"/>
+<text x="1225.1" y="292.6" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#f0b352" font-weight="700" text-anchor="middle">1</text>
+<line x1="1186.8" y1="381.5" x2="1278.2" y2="459.9" stroke="#f0b352" stroke-width="3.2" stroke-linecap="round" marker-end="url(#seta-amber)"/>
+<text x="1222.1" y="436.8" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#f0b352" font-weight="700" text-anchor="middle">2</text>
+<circle cx="1304" cy="242" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="1304.0" y="247.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">CE</text>
+<circle cx="1164" cy="362" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="1164.0" y="367.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">SP</text>
+<circle cx="1444" cy="362" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="1444.0" y="367.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">BA</text>
+<circle cx="1304" cy="482" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="1304.0" y="487.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">RJ</text>
+<circle cx="1444" cy="482" r="26" fill="#14262f" stroke="#254554" stroke-width="1.6"/>
+<text x="1444.0" y="487.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#e8f2f6" font-weight="700" text-anchor="middle">MG</text>
+<text x="48.0" y="612.0" font-family="Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#6d8896">Saídas reais do traceroute de univ-ce em validacao.md. Atrasos somados a partir dos valores anunciados, não medidos.</text>
+</svg>

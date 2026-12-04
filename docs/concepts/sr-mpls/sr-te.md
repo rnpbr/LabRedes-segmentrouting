@@ -1,7 +1,7 @@
 # SR-TE - Traffic Engineering com Segment Routing
 
 > Pré-requisito: [fundamentos de SR-MPLS](./README.md).
-> Implementação Cisco: [lab `explicit-policy`](../../../labs/cisco/sr-mpls/sr-te/explicit-policy/).
+> Implementação Cisco: [lab `explicit-policy`](../../../labs/cisco/sr-mpls/sr-te/explicit-policy/) e [lab `pce-dynamic-path`](../../../labs/cisco/sr-mpls/sr-te/pce-dynamic-path/).
 
 ## O que e SR-TE
 
@@ -26,17 +26,36 @@ Isso resolve uma limitacao estrutural do IGP: o SPF escolhe um unico criterio (c
 Uma SR Policy pode ter dois tipos de candidate path:
 
 - **Explicit**: a segment list e definida a mao pelo operador, como uma lista fixa de labels. E o que o lab `explicit-policy` usa. Simples de entender e depurar, mas nao se adapta a mudancas de topologia - se um no do caminho cair, a policy fica down ate alguem reconfigurar.
-- **Dynamic**: o headend (ou um controlador externo, tipicamente via SR-PCE alimentado por BGP-LS) calcula o caminho com base em um objetivo (menor IGP metric, menor latencia, afinidades a incluir/excluir) e o recalcula automaticamente se a topologia mudar. Fora do escopo deste projeto por enquanto - ver [`roadmap.md`](../../roadmap.md).
+- **Dynamic**: o headend (ou um controlador externo, tipicamente um PCE alimentado por BGP-LS) calcula o caminho com base em um objetivo (menor IGP metric, menor latencia, afinidades a incluir/excluir) e o recalcula quando a topologia muda. O lab `pce-dynamic-path` mostra o caso do controlador externo; ver [PCE](#pce-quem-calcula-e-quem-instala).
 
 Em producao, a maioria dos deployments reais usa dynamic paths ou uma combinacao dos dois (explicit como fallback, dynamic como preferencial). Explicit path e o ponto de entrada didatico porque o resultado e previsivel e facil de conferir na pilha de labels.
+
+## PCE: quem calcula e quem instala
+
+Um PCE (Path Computation Element, RFC 5440) e um calculador de caminhos fora do headend. O headend, no papel de PCC (Path Computation Client), mantem uma sessao PCEP com o PCE e instala o que recebe. A separacao importa por tres motivos: o PCE ve a rede inteira, inclusive mais de um dominio; ele pode aplicar restricoes que exigem visao global, como dois caminhos disjuntos saindo de headends diferentes; e ele pode ser comandado por um sistema externo, que e o que torna um circuito automatizavel.
+
+**De onde vem a topologia.** O PCE monta uma base de engenharia de trafego (TED) a partir do IGP. A forma mais comum e o BGP-LS (RFC 9552): um roteador exporta o LSDB por uma familia BGP propria, com nos, enlaces, prefixos, SIDs e atributos de TE. Em area unica, um alto-falante basta, porque todos tem o mesmo LSDB. Metricas alem do custo IGP precisam ser anunciadas pelo IGP para chegar a TED: a metrica TE e o atraso unidirecional (RFC 7471 no OSPF), este ultimo normalmente medido pelo proprio roteador.
+
+**Quem pede o caminho.** Ha dois modelos:
+
+| Modelo | Quem inicia | Mensagens | Exemplo |
+|---|---|---|---|
+| PCC-initiated | o headend tem a policy configurada e pede o caminho, ou delega a policy ao PCE | PCReq/PCRep, ou PCRpt com delegacao seguido de PCUpdate | ODN com `dynamic pcep` |
+| PCE-initiated | o PCE cria a policy no headend | PCInitiate, depois PCUpdate | um orquestrador pede um circuito ao PCE |
+
+Em ambos, um PCE com estado (stateful, RFC 8231) conhece as policies que controla e recebe do headend um PCRpt a cada mudanca. Um PCE ativo pode alterar o caminho de uma policy delegada a qualquer momento com PCUpdate. A RFC 8281 acrescenta a criacao pelo PCE (PCInitiate), e a RFC 8664 define como a lista de segmentos viaja no PCEP.
+
+**O que sai do calculo.** O PCE roda um CSPF na TED com a metrica pedida e as restricoes, e traduz o caminho em uma lista de SIDs. Um Node-SID e um segmento solto: o pacote segue o IGP do momento ate aquele no. Uma lista feita so de Node-SIDs, por isso, nao falha quando um enlace do caminho cai; ela passa a seguir o IGP entre os nos da lista, e o caminho pode ficar muito pior que o planejado sem que nada alarme. Adj-SIDs fixam o enlace, mas tornam a lista mais longa e fragil. Um PCE completo escolhe a menor lista que reproduz o caminho calculado.
+
+**Quem decide recalcular.** Calcular e uma coisa; perceber que e hora de calcular de novo e outra. PCEs completos, como o SR-PCE do IOS XR usado no lab, recalculam sozinhos os caminhos dinamicos que controlam quando a TED muda, e enviam PCUpdate. PCEs mais simples calculam apenas quando recebem um pedido, e o laco e fechado por um orquestrador. Uma lista explicita nao e recalculada por ninguem, venha ela do roteador ou do PCE: quem a escreveu continua responsavel por ela. E esse laco que transforma um caminho calculado em um circuito dinamico: intencao na rota (Color), caminho no PCE, e alguem observando a rede.
 
 ## Como o trafego entra na policy (steering)
 
 Uma SR Policy existir nao basta - precisa de algo que decida qual trafego usar ela. Tres formas:
 
 - **Rota estatica com `sr-policy`**: o metodo usado no lab `explicit-policy`. Simples, mas manual - cada prefixo que deve usar a policy precisa de uma rota estatica dedicada.
-- **Automated Steering (Color)**: BGP anuncia o prefixo com uma community de Color. O headend casa o Color do prefixo com o Color de uma SR Policy existente e estiera automaticamente, sem rota estatica por prefixo. E o mecanismo usado em producao para escala.
-- **ODN (On-Demand Nexthop)**: o headend nem tem a policy pre-configurada - a criacao e disparada dinamicamente quando chega o primeiro prefixo com aquele Color, usando um template de politica. Reduz configuracao manual em redes com muitas policies. Planejado, ver [`roadmap.md`](../../roadmap.md).
+- **Automated Steering (Color)**: BGP anuncia o prefixo com uma community de Color. O headend casa o Color do prefixo com o Color de uma SR Policy existente e estiera automaticamente, sem rota estatica por prefixo. E o mecanismo usado em producao para escala, e o usado no lab `pce-dynamic-path`: a policy vem do PCE e a rota da universidade, com cor 100, a encontra sozinha.
+- **ODN (On-Demand Nexthop)**: o headend nem tem a policy pre-configurada - a criacao e disparada dinamicamente quando chega o primeiro prefixo com aquele Color, usando um template de politica. Reduz configuracao manual em redes com muitas policies. O template pode calcular o caminho no proprio headend ou pedi-lo a um PCE (`dynamic pcep`); o lab `pce-dynamic-path` mostra o segundo caso. O calculo no headend esta planejado, ver [`roadmap.md`](../../roadmap.md).
 
 ## Binding-SID e stitching
 

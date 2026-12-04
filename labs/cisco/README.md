@@ -31,8 +31,13 @@ Os cinco labs formam uma sequência e cada um assume o anterior.
 | Lab | O que mostra | Nós |
 |---|---|---:|
 | [explicit-policy](./sr-mpls/sr-te/explicit-policy/) | Segment list estática forçando um caminho de menor latência | 5 |
+| [pce-dynamic-path](./sr-mpls/sr-te/pce-dynamic-path/) | O mesmo caminho calculado por um PCE (SR-PCE em XRd) via BGP-LS e PCEP, com métrica de atraso, reotimização e ODN | 6 + 2 |
 
 Conceitos: [SR-TE e SR Policy](../../docs/concepts/sr-mpls/sr-te.md).
+
+No `pce-dynamic-path`, o sexto XRd é o controlador (SR-PCE), e os dois nós
+adicionais são clientes Alpine. Nenhuma imagem extra: o PCE usa a mesma imagem
+dos roteadores.
 
 ### Inter-AS
 
